@@ -1,0 +1,2222 @@
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FISO Exam - Grades 3-4 | House of J&S</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <style>
+        /* ============================================
+           GOLD THEME
+           ============================================ */
+        :root {
+            --gold-dark: #7a6300;
+            --gold-primary: #c9a84c;
+            --gold-light: #f5d742;
+            --gold-gradient: linear-gradient(135deg, #b8860b, #d4a017, #f5d742);
+            --gold-subtle: #fcf5e6;
+            --gold-border: #e8d5a3;
+            --gold-glow: rgba(201, 168, 76, 0.3);
+            --success: #2e7d32;
+            --danger: #c62828;
+            --gray-50: #faf8f3;
+            --gray-100: #f0ede4;
+            --gray-200: #e0dccf;
+            --gray-300: #c5bfae;
+            --gray-400: #a69d88;
+            --gray-500: #7a705b;
+            --gray-600: #5d5442;
+            --gray-700: #403a2e;
+            --gray-800: #2a251d;
+            --gray-900: #16130e;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06), 0 1px 2px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 20px rgba(139, 117, 0, 0.12);
+            --shadow-lg: 0 10px 40px rgba(139, 117, 0, 0.18);
+            --shadow-xl: 0 20px 60px rgba(139, 117, 0, 0.22);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gray-50);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        /* ============================================
+           LOGIN
+           ============================================ */
+        #loginScreen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(145deg, #1a1408, #3d2f0a, #6b4f12);
+            padding: 20px;
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        #loginScreen.hidden {
+            opacity: 0;
+            pointer-events: none;
+            transform: scale(0.96);
+        }
+
+        .login-card {
+            background: linear-gradient(160deg, #fffcf0, #fdf6e3);
+            backdrop-filter: blur(20px);
+            border-radius: 32px;
+            padding: 48px 40px;
+            max-width: 440px;
+            width: 100%;
+            box-shadow: var(--shadow-xl), 0 0 0 1px rgba(201, 168, 76, 0.3);
+            animation: loginFadeIn 0.6s ease;
+            border: 1px solid rgba(201, 168, 76, 0.25);
+        }
+
+        @keyframes loginFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .login-card .logo-area {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+        .login-card .logo-area img {
+            max-height: 72px;
+            margin-bottom: 8px;
+            filter: drop-shadow(0 2px 8px rgba(184, 134, 11, 0.3));
+        }
+        .login-card .logo-area h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--gold-dark);
+            letter-spacing: -0.3px;
+        }
+        .login-card .logo-area p {
+            color: var(--gray-500);
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 2px;
+        }
+
+        .login-card .form-group {
+            margin-bottom: 18px;
+        }
+        .login-card .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-700);
+            margin-bottom: 5px;
+        }
+        .login-card .form-group .input-wrap {
+            position: relative;
+        }
+        .login-card .form-group .input-wrap .icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray-400);
+            font-size: 18px;
+            pointer-events: none;
+        }
+        .login-card .form-group input {
+            width: 100%;
+            padding: 14px 16px 14px 46px;
+            border: 2px solid var(--gold-border);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 500;
+            font-family: inherit;
+            transition: var(--transition);
+            background: #fffcf0;
+            color: var(--gray-800);
+        }
+        .login-card .form-group input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px var(--gold-glow);
+        }
+        .login-card .form-group input::placeholder {
+            color: var(--gray-400);
+            font-weight: 400;
+        }
+
+        .login-card .form-group .toggle-pw {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            border: none;
+            font-size: 18px;
+            color: var(--gray-400);
+            cursor: pointer;
+            padding: 4px;
+            transition: var(--transition);
+        }
+        .login-card .form-group .toggle-pw:hover {
+            color: var(--gray-600);
+        }
+
+        .login-card .login-btn {
+            width: 100%;
+            padding: 16px;
+            background: var(--gold-gradient);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 17px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-top: 6px;
+            letter-spacing: 0.3px;
+            position: relative;
+            overflow: hidden;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+        }
+        .login-card .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(184, 134, 11, 0.4);
+        }
+        .login-card .login-btn:active {
+            transform: translateY(0);
+        }
+        .login-card .login-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .login-card .login-error {
+            background: #fde8e8;
+            color: var(--danger);
+            padding: 10px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            font-weight: 500;
+            margin-top: 12px;
+            display: none;
+            align-items: center;
+            gap: 8px;
+            border-left: 4px solid var(--danger);
+        }
+        .login-card .login-error.show {
+            display: flex;
+        }
+
+        .login-card .footer-text {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--gray-400);
+            font-weight: 500;
+        }
+        .login-card .footer-text strong {
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+
+        /* ============================================
+           MAIN APP
+           ============================================ */
+        #app {
+            display: none;
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            animation: appFadeIn 0.5s ease;
+        }
+        #app.visible {
+            display: block;
+        }
+
+        @keyframes appFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .app-header {
+            background: linear-gradient(160deg, #fffcf0, #fdf6e3);
+            border-radius: var(--radius);
+            padding: 14px 24px;
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 18px;
+            border: 1px solid var(--gold-border);
+        }
+        .app-header .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .app-header .brand img {
+            max-height: 44px;
+            filter: drop-shadow(0 2px 6px rgba(184, 134, 11, 0.2));
+        }
+        .app-header .brand .brand-text h1 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--gold-dark);
+            letter-spacing: -0.2px;
+            line-height: 1.2;
+        }
+        .app-header .brand .brand-text span {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+
+        .app-header .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .app-header .user-info .student-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold-subtle);
+            padding: 5px 14px 5px 10px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 13px;
+            color: var(--gray-700);
+            border: 1px solid var(--gold-border);
+        }
+        .app-header .user-info .student-badge .avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: var(--gold-gradient);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 700;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+        }
+        .app-header .user-info .logout-btn {
+            background: none;
+            border: 2px solid var(--gold-border);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .app-header .user-info .logout-btn:hover {
+            background: #fde8e8;
+            border-color: var(--danger);
+            color: var(--danger);
+        }
+
+        /* ============================================
+           NAVBAR — PAPER TABS
+           ============================================ */
+        .paper-navbar {
+            background: linear-gradient(160deg, #fffcf0, #fdf6e3);
+            border-radius: var(--radius);
+            padding: 10px 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gold-border);
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .paper-navbar .nav-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .paper-navbar .nav-left .paper-tab {
+            padding: 8px 18px;
+            border-radius: 50px;
+            border: 2px solid var(--gray-200);
+            background: #fffcf0;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+            position: relative;
+        }
+        .paper-navbar .nav-left .paper-tab:hover:not(.active):not(.submitted) {
+            border-color: var(--gold-primary);
+            background: var(--gold-subtle);
+        }
+        .paper-navbar .nav-left .paper-tab .tab-badge {
+            font-size: 10px;
+            background: var(--gray-200);
+            color: var(--gray-600);
+            padding: 1px 8px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .paper-navbar .nav-left .paper-tab.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold-primary);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(184, 134, 11, 0.25);
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .paper-navbar .nav-left .paper-tab.active .tab-badge {
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+        }
+        .paper-navbar .nav-left .paper-tab.submitted {
+            background: #d4edda;
+            border-color: var(--success);
+            color: var(--success);
+        }
+        .paper-navbar .nav-left .paper-tab.submitted .tab-badge {
+            background: var(--success);
+            color: #fff;
+        }
+        .paper-navbar .nav-left .paper-tab.submitted.active {
+            background: var(--gold-gradient);
+            border-color: var(--gold-primary);
+            color: #fff;
+        }
+        .paper-navbar .nav-left .paper-tab.submitted.active .tab-badge {
+            background: rgba(255, 255, 255, 0.3);
+            color: #fff;
+        }
+        .paper-navbar .nav-left .paper-tab .tab-score {
+            font-size: 10px;
+            background: var(--gold-primary);
+            color: #fff;
+            padding: 1px 8px;
+            border-radius: 50px;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+        .paper-navbar .nav-left .paper-tab.submitted .tab-score {
+            background: var(--success);
+        }
+
+        .paper-navbar .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-500);
+        }
+        .paper-navbar .nav-right .nav-arrow {
+            padding: 6px 14px;
+            border-radius: 50px;
+            border: 2px solid var(--gray-200);
+            background: #fffcf0;
+            font-weight: 700;
+            font-size: 13px;
+            color: var(--gray-600);
+            cursor: pointer;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+        .paper-navbar .nav-right .nav-arrow:hover:not(:disabled) {
+            border-color: var(--gold-primary);
+            background: var(--gold-subtle);
+        }
+        .paper-navbar .nav-right .nav-arrow:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        .paper-navbar .nav-right .paper-counter {
+            padding: 6px 12px;
+            background: var(--gold-subtle);
+            border-radius: 50px;
+            border: 1px solid var(--gold-border);
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-size: 13px;
+            min-width: 70px;
+            text-align: center;
+        }
+
+        /* ============================================
+           PROGRESS
+           ============================================ */
+        .progress-wrap {
+            background: linear-gradient(160deg, #fffcf0, #fdf6e3);
+            border-radius: var(--radius);
+            padding: 12px 20px;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 18px;
+            border: 1px solid var(--gold-border);
+        }
+        .progress-wrap .progress-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-bottom: 6px;
+        }
+        .progress-wrap .progress-top .pct {
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+        .progress-wrap .progress-track {
+            width: 100%;
+            height: 6px;
+            background: var(--gray-200);
+            border-radius: 50px;
+            overflow: hidden;
+        }
+        .progress-wrap .progress-track .progress-fill {
+            height: 100%;
+            background: var(--gold-gradient);
+            border-radius: 50px;
+            transition: width 0.6s ease;
+            width: 0%;
+        }
+
+        /* ============================================
+           PAPER LABEL
+           ============================================ */
+        .paper-label-wrap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .paper-label-wrap .paper-label {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--gold-dark);
+            background: var(--gold-subtle);
+            padding: 4px 18px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            border: 1px solid var(--gold-border);
+        }
+        .paper-label-wrap .paper-label .badge {
+            background: var(--gold-gradient);
+            color: #fff;
+            font-size: 11px;
+            padding: 2px 12px;
+            border-radius: 50px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+        }
+        .paper-label-wrap .paper-status {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--gray-500);
+        }
+        .paper-label-wrap .paper-status .done {
+            color: var(--gold-dark);
+            font-weight: 700;
+        }
+        .paper-label-wrap .paper-status .paper-score-badge {
+            background: var(--gold-gradient);
+            color: #fff;
+            padding: 2px 12px;
+            border-radius: 50px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-left: 8px;
+        }
+
+        /* ============================================
+           QUESTION CARDS
+           ============================================ */
+        .question-card {
+            background: #fffcf0;
+            border-radius: var(--radius);
+            padding: 22px 26px;
+            margin-bottom: 18px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--gold-border);
+            transition: var(--transition);
+        }
+        .question-card:hover {
+            box-shadow: var(--shadow-md);
+            border-color: var(--gold-primary);
+        }
+        .question-card .q-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+        }
+        .question-card .q-top .q-num {
+            font-weight: 700;
+            color: var(--gold-dark);
+            font-size: 13px;
+            background: var(--gold-subtle);
+            padding: 2px 14px;
+            border-radius: 50px;
+            white-space: nowrap;
+            border: 1px solid var(--gold-border);
+        }
+        .question-card .q-top .q-category {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--gray-400);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .question-card .q-top .q-type {
+            font-size: 10px;
+            background: var(--gray-200);
+            color: var(--gray-600);
+            padding: 1px 10px;
+            border-radius: 50px;
+            font-weight: 600;
+        }
+        .question-card .q-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--gray-800);
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .question-card .options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px 14px;
+        }
+        @media (max-width: 640px) {
+            .question-card .options {
+                grid-template-columns: 1fr;
+            }
+            .question-card {
+                padding: 16px 14px;
+            }
+            .app-header {
+                padding: 12px 16px;
+            }
+            .login-card {
+                padding: 32px 20px;
+            }
+            .app-header .brand .brand-text h1 {
+                font-size: 14px;
+            }
+            .paper-navbar .nav-left .paper-tab {
+                padding: 6px 12px;
+                font-size: 11px;
+            }
+            .paper-navbar .nav-right .paper-counter {
+                font-size: 11px;
+                min-width: 55px;
+                padding: 4px 10px;
+            }
+        }
+
+        .question-card .options label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            border-radius: var(--radius-sm);
+            background: #fffcf0;
+            border: 2px solid var(--gray-200);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--gray-700);
+        }
+        .question-card .options label:hover:not(.disabled-label) {
+            background: var(--gold-subtle);
+            border-color: var(--gold-primary);
+            transform: translateY(-1px);
+        }
+        .question-card .options label .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--gray-200);
+            font-weight: 700;
+            font-size: 12px;
+            color: var(--gray-600);
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .question-card .options label:hover:not(.disabled-label) .option-letter {
+            background: var(--gold-primary);
+            color: #fff;
+        }
+        .question-card .options input[type="radio"] {
+            display: none;
+        }
+        .question-card .options label:has(input:checked) {
+            border-color: var(--gold-primary);
+            background: var(--gold-subtle);
+        }
+        .question-card .options label:has(input:checked) .option-letter {
+            background: var(--gold-gradient);
+            color: #fff;
+        }
+
+        .question-card .options label.disabled-label {
+            cursor: default;
+            opacity: 0.9;
+        }
+        .question-card .options label.correct-answer {
+            background: #d4edda !important;
+            border-color: var(--success) !important;
+        }
+        .question-card .options label.correct-answer .option-letter {
+            background: var(--success) !important;
+            color: #fff !important;
+        }
+        .question-card .options label.wrong-answer {
+            background: #f8d7da !important;
+            border-color: var(--danger) !important;
+        }
+        .question-card .options label.wrong-answer .option-letter {
+            background: var(--danger) !important;
+            color: #fff !important;
+        }
+        .question-card .options label.show-correct {
+            background: #d4edda !important;
+            border-color: var(--success) !important;
+        }
+        .question-card .options label.show-correct .option-letter {
+            background: var(--success) !important;
+            color: #fff !important;
+        }
+        .question-card .options label.unanswered {
+            background: #fff3cd !important;
+            border-color: #ffc107 !important;
+        }
+        .question-card .options label.unanswered .option-letter {
+            background: #ffc107 !important;
+            color: #fff !important;
+        }
+
+        /* Short answer text input */
+        .question-card .short-answer-input {
+            margin-top: 4px;
+            margin-bottom: 8px;
+        }
+        .question-card .short-answer-input input {
+            width: 100%;
+            max-width: 400px;
+            padding: 10px 16px;
+            border: 2px solid var(--gold-border);
+            border-radius: var(--radius-sm);
+            font-size: 15px;
+            font-weight: 500;
+            font-family: inherit;
+            background: #fffcf0;
+            color: var(--gray-800);
+            transition: var(--transition);
+        }
+        .question-card .short-answer-input input:focus {
+            outline: none;
+            border-color: var(--gold-primary);
+            box-shadow: 0 0 0 4px var(--gold-glow);
+        }
+        .question-card .short-answer-input input:disabled {
+            background: var(--gray-100);
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+        .question-card .short-answer-input input.correct-text {
+            border-color: var(--success);
+            background: #d4edda;
+        }
+        .question-card .short-answer-input input.wrong-text {
+            border-color: var(--danger);
+            background: #f8d7da;
+        }
+        .question-card .short-answer-input input.unanswered-text {
+            border-color: #ffc107;
+            background: #fff3cd;
+        }
+
+        .question-card .q-feedback {
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: feedbackSlide 0.3s ease;
+        }
+        @keyframes feedbackSlide {
+            from {
+                opacity: 0;
+                transform: translateY(-6px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        .question-card .q-feedback.correct {
+            background: #d4edda;
+            color: #155724;
+            border-left: 4px solid var(--success);
+        }
+        .question-card .q-feedback.wrong {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 4px solid var(--danger);
+        }
+        .question-card .q-feedback.unanswered-feedback {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 4px solid #ffc107;
+        }
+
+        /* ============================================
+           SUBMIT BUTTON
+           ============================================ */
+        .submit-area {
+            margin-top: 8px;
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+        .btn-submit {
+            flex: 1;
+            min-width: 180px;
+            padding: 14px 24px;
+            background: var(--gold-gradient);
+            color: #fff;
+            border: none;
+            border-radius: var(--radius-sm);
+            font-size: 16px;
+            font-weight: 700;
+            font-family: inherit;
+            cursor: pointer;
+            transition: var(--transition);
+            letter-spacing: 0.3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+        }
+        .btn-submit:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px rgba(184, 134, 11, 0.35);
+        }
+        .btn-submit:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none !important;
+        }
+        .btn-submit.submitted {
+            background: var(--success);
+            text-shadow: none;
+        }
+
+        /* ============================================
+           RESULTS
+           ============================================ */
+        .result-box {
+            margin-top: 24px;
+            padding: 24px 28px;
+            border-radius: var(--radius);
+            background: linear-gradient(160deg, #fffcf0, #fdf6e3);
+            border: 2px solid var(--gold-primary);
+            box-shadow: var(--shadow-md);
+            display: none;
+            animation: resultIn 0.5s ease;
+        }
+        .result-box.show {
+            display: block;
+        }
+        @keyframes resultIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .result-box .score-hero {
+            text-align: center;
+            padding: 10px 0 14px;
+        }
+        .result-box .score-hero .big-score {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--gold-dark);
+            line-height: 1.1;
+        }
+        .result-box .score-hero .big-score span {
+            font-size: 22px;
+            font-weight: 600;
+            color: var(--gray-400);
+        }
+        .result-box .score-hero .score-label {
+            font-size: 17px;
+            font-weight: 600;
+            color: var(--gray-600);
+            margin-top: 4px;
+        }
+        .result-box .score-hero .status-badge {
+            display: inline-block;
+            margin-top: 6px;
+            padding: 5px 22px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+        }
+        .result-box .score-hero .status-badge.pass {
+            background: #d4edda;
+            color: #155724;
+        }
+        .result-box .score-hero .status-badge.fail {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .result-box .result-stats {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 14px 0 18px;
+            border-top: 1px solid var(--gold-border);
+            border-bottom: 1px solid var(--gold-border);
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .result-box .result-stats .stat-item {
+            text-align: center;
+        }
+        .result-box .result-stats .stat-item .stat-num {
+            font-size: 26px;
+            font-weight: 800;
+            color: var(--gray-800);
+        }
+        .result-box .result-stats .stat-item .stat-label {
+            font-size: 12px;
+            color: var(--gray-500);
+            font-weight: 500;
+        }
+        .result-box .result-stats .stat-item .stat-num.green {
+            color: var(--success);
+        }
+        .result-box .result-stats .stat-item .stat-num.red {
+            color: var(--danger);
+        }
+        .result-box .result-stats .stat-item .stat-num.gold {
+            color: var(--gold-dark);
+        }
+
+        .result-box .result-details {
+            max-height: 450px;
+            overflow-y: auto;
+            font-size: 13px;
+        }
+        .result-details::-webkit-scrollbar {
+            width: 4px;
+        }
+        .result-details::-webkit-scrollbar-track {
+            background: var(--gray-100);
+            border-radius: 50px;
+        }
+        .result-details::-webkit-scrollbar-thumb {
+            background: var(--gold-border);
+            border-radius: 50px;
+        }
+        .result-details::-webkit-scrollbar-thumb:hover {
+            background: var(--gold-primary);
+        }
+
+        .result-box .result-details .review-item {
+            padding: 8px 0;
+            border-bottom: 1px solid var(--gray-100);
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px 12px;
+            align-items: baseline;
+        }
+        .result-box .result-details .review-item .q-num {
+            font-weight: 700;
+            color: var(--gray-600);
+            min-width: 45px;
+        }
+        .result-box .result-details .review-item .wrong-ans {
+            color: var(--danger);
+        }
+        .result-box .result-details .review-item .correct-ans {
+            color: var(--success);
+            font-weight: 700;
+        }
+        .result-box .result-details .review-item .unanswered-ans {
+            color: #856404;
+            font-weight: 600;
+        }
+
+        .app-footer {
+            text-align: center;
+            margin-top: 28px;
+            font-size: 12px;
+            color: var(--gray-400);
+            font-weight: 500;
+            padding: 6px 0;
+        }
+        .app-footer strong {
+            color: var(--gold-dark);
+        }
+
+        .paper {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+        .paper.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @media print {
+            #loginScreen {
+                display: none !important;
+            }
+            .paper-navbar,
+            .submit-area,
+            .result-box {
+                display: none !important;
+            }
+            .paper {
+                display: block !important;
+            }
+            .question-card {
+                break-inside: avoid;
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            .app-header {
+                box-shadow: none !important;
+                border: 1px solid #ddd !important;
+            }
+            .progress-wrap {
+                display: none !important;
+            }
+            .app-footer {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ============================================
+    LOGIN
+    ============================================ -->
+    <div id="loginScreen">
+        <div class="login-card">
+            <div class="logo-area">
+                <img src="logo1.png" alt="House of J&S Logo" onerror="this.style.display='none'" />
+                <h1>House of J&amp;S</h1>
+                <p>Computer Training Center</p>
+            </div>
+
+            <div class="form-group">
+                <label for="studentName">👤 Student Name</label>
+                <div class="input-wrap">
+                    <span class="icon">✏️</span>
+                    <input type="text" id="studentName" placeholder="Enter your full name" autocomplete="off" />
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="loginPassword">🔒 Password</label>
+                <div class="input-wrap">
+                    <span class="icon">🔑</span>
+                    <input type="password" id="loginPassword" placeholder="Enter exam password" />
+                    <button class="toggle-pw" id="togglePw" type="button" aria-label="Toggle password visibility">👁️</button>
+                </div>
+            </div>
+
+            <button class="login-btn" id="loginBtn">🚀 Start Exam</button>
+
+            <div class="login-error" id="loginError">
+                ⚠️ <span id="errorMsg">Invalid password. Please try again.</span>
+            </div>
+
+            <div class="footer-text">
+                Password: <strong>HJSFISO2026</strong> &nbsp;·&nbsp; Grades 3-4 · Category 3
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================
+    MAIN APP
+    ============================================ -->
+    <div id="app">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="brand">
+                <img src="logo1.png" alt="House of J&S Logo" onerror="this.style.display='none'" />
+                <div class="brand-text">
+                    <h1>House of J&amp;S</h1>
+                    <span>FISO Exam · Grades 3-4 · Category 3</span>
+                </div>
+            </div>
+            <div class="user-info">
+                <div class="student-badge">
+                    <span class="avatar" id="avatarLetter">S</span>
+                    <span id="studentNameDisplay">Student</span>
+                </div>
+                <button class="logout-btn" id="logoutBtn">🚪 Logout</button>
+            </div>
+        </header>
+
+        <!-- Paper Navbar -->
+        <nav class="paper-navbar" id="paperNavbar">
+            <div class="nav-left" id="navTabs"></div>
+            <div class="nav-right">
+                <button class="nav-arrow" id="prevPaper">‹</button>
+                <span class="paper-counter" id="paperCounter">1 / 5</span>
+                <button class="nav-arrow" id="nextPaper">›</button>
+            </div>
+        </nav>
+
+        <!-- Progress -->
+        <div class="progress-wrap">
+            <div class="progress-top">
+                <span>📊 Progress</span>
+                <span class="pct" id="progressPct">0%</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+        </div>
+
+        <!-- Papers Container -->
+        <div id="papersContainer"></div>
+
+        <!-- Paper Label (dynamic) -->
+        <div class="paper-label-wrap" id="paperLabelWrap">
+            <div class="paper-label" id="paperLabel">📄 Paper 1 <span class="badge">Q1–25</span></div>
+            <div class="paper-status" id="paperStatus">📊 <span class="done">0</span> / 5 papers completed</div>
+        </div>
+
+        <!-- Submit Area -->
+        <div class="submit-area">
+            <button class="btn-submit" id="submitBtn">📤 Submit Current Paper</button>
+        </div>
+
+        <!-- Results -->
+        <div class="result-box" id="resultBox">
+            <div class="score-hero" id="scoreHero"></div>
+            <div class="result-stats" id="resultStats"></div>
+            <div class="result-details" id="resultDetails"></div>
+        </div>
+
+        <div class="app-footer">© 2025 House of J&amp;S Computer Training Center · All rights reserved</div>
+    </div>
+
+    <script>
+        // ============================================================
+        // 125 QUESTIONS — 25 per paper (5 papers)
+        // Grades 3-4 Digital Technology (Category 3)
+        // ============================================================
+        const questions = [];
+
+        // ----- Paper 1: Computer Basics & Hardware (Q1–Q25) -----
+        const paper1 = [
+            { q: "What is the main function of a CPU (Central Processing Unit)?", options: ["To store permanent files",
+                    "To process instructions and control computer operations", "To display images on the monitor",
+                    "To print documents on paper"
+                ], answer: 1 },
+            { q: "Which of the following is considered an output device?", options: ["Keyboard", "Mouse", "Microphone", "Monitor"],
+                answer: 3 },
+            { q: "What device is used to input text and numbers into a computer by typing?", options: ["Speaker", "Printer",
+                    "Keyboard", "Hard drive"
+                ], answer: 2 },
+            { q: "Which part of the computer is known as the 'main circuit board' that connects all components together?", options: [
+                    "Power Supply", "Motherboard", "Graphics Card", "USB Drive"
+                ], answer: 1 },
+            { q: "What does 'RAM' stand for?", options: ["Read Access Memory", "Random Access Memory", "Run Active Module",
+                    "Rapid Action Memory"
+                ], answer: 1 },
+            { q: "Which device is used to scan physical paper documents into digital image files?", options: ["Scanner",
+                    "Headphone", "Projector", "Speaker"
+                ], answer: 0 },
+            { q: "Which of these storage devices typically holds the largest amount of data in a standard desktop computer?", options: [
+                    "CD-ROM", "Floppy disk", "Hard Drive / SSD", "USB Flash Memory"
+                ], answer: 2 },
+            { q: "What kind of device is a computer mouse?", options: ["Output device", "Input device", "Storage device",
+                    "Processing unit"
+                ], answer: 1 },
+            { q: "Which component supplies electrical power from an electrical outlet to the inside components of a computer?",
+                options: ["CPU fan", "Power Supply Unit (PSU)", "Sound card", "Expansion slot"], answer: 1 },
+            { q: "Which device gives audio output so you can listen to music or sounds privately?", options: ["Printer",
+                    "Microphone", "Headphones", "Monitor"
+                ], answer: 2 },
+            { q: "What is the primary job of a computer cooling fan?", options: ["To make the computer run faster",
+                    "To clean dust off the screen", "To prevent the processor and internal parts from overheating",
+                    "To generate electricity"
+                ], answer: 2 },
+            { q: "Which of the following is an example of an external storage device?", options: ["Internal Hard Disk",
+                    "RAM stick", "USB Flash Drive", "Motherboard chip"
+                ], answer: 2 },
+            { q: "What do we call physical components of a computer that you can touch and see?", options: ["Software",
+                    "Hardware", "Firmware", "Malware"
+                ], answer: 1 },
+            { q: "Which input device is commonly used to play video games by pushing buttons and moving a stick?", options: [
+                    "Joystick", "Printer", "Barcode scanner", "Plotter"
+                ], answer: 0 },
+            { q: "Which output device produces hard copies of digital documents on paper?", options: ["Scanner", "Keyboard",
+                    "Printer", "Mouse"
+                ], answer: 2 },
+            { q: "What does 'USB' stand for in computing?", options: ["Universal Serial Bus", "United System Board",
+                    "Useful Storage Bridge", "Unified Software Button"
+                ], answer: 0 },
+            { q: "Which of the following hardware parts reads data from optical discs like audio CDs or software DVDs?", options: [
+                    "Optical Disc Drive", "Network card", "Power supply", "RAM module"
+                ], answer: 0 },
+            { q: "What is the function of a computer microphone?", options: ["To record or input sound into the computer",
+                    "To output loud music", "To display video calls", "To store voice recordings permanently"
+                ], answer: 0 },
+            { q: "Which technology allows a computer screen to display vibrant color graphics using tiny picture elements?",
+                options: ["Graphics Processing Unit (GPU) / Video Card", "Power switch", "Ethernet cable",
+                    "Hard disk platter"
+                ], answer: 0 },
+            { q: "What is a digital camera classified as when connected to a computer?", options: ["Output device only",
+                    "Input device", "Storage device only", "Processing component"
+                ], answer: 1 },
+            // Short answer questions (21-25)
+            { q: "Which type of memory loses all its data instantly when the computer is turned off?", options: [], answer: "RAM",
+                shortAnswer: true },
+            { q: "What permanent internal hardware component holds the installed Operating System and user files?", options: [],
+                answer: "Hard Drive", shortAnswer: true },
+            { q: "Which basic hardware component is required to click, drag, and point across the desktop interface?",
+                options: [], answer: "Mouse", shortAnswer: true },
+            { q: "What circuit board holds the computer's main processor chip and memory slots?", options: [],
+                answer: "Motherboard", shortAnswer: true },
+            { q: "What does the acronym 'ROM' stand for?", options: [], answer: "Read Only Memory", shortAnswer: true }
+        ];
+
+        // ----- Paper 2: Operating Systems & Desktop Environment (Q26–Q50) -----
+        const paper2 = [
+            { q: "What is the primary purpose of an Operating System (OS)?", options: ["To play 3D video games only",
+                    "To manage computer hardware and software resources", "To design website graphics",
+                    "To print physical documents"
+                ], answer: 1 },
+            { q: "What is the name of the background screen area on a computer where icons and shortcuts are placed?", options: [
+                    "Taskbar", "Desktop", "Recycle Bin", "Control Panel"
+                ], answer: 1 },
+            { q: "In Windows 11, where is the Start Menu located by default?", options: ["Top-left corner",
+                    "Center of the taskbar", "Bottom-right corner", "Right-hand side edge"
+                ], answer: 1 },
+            { q: "What is the main function of the Taskbar in Windows?", options: ["To connect to Wi-Fi networks automatically",
+                    "To show open applications, system time, and quick shortcuts", "To edit digital photographs",
+                    "To scan for computer viruses"
+                ], answer: 1 },
+            { q: "What happens to deleted files and folders in Windows before they are permanently erased?", options: [
+                    "They are emailed to Microsoft", "They go straight into the Recycle Bin", "They are saved into Notepad",
+                    "They are converted into audio files"
+                ], answer: 1 },
+            { q: "Which company developed the macOS operating system used on Mac computers?", options: ["Microsoft",
+                    "Google", "Apple", "Linux Foundation"
+                ], answer: 2 },
+            { q: "What feature in macOS is used to quickly search for apps, documents, and settings?", options: ["Finder",
+                    "Spotlight", "Dock", "Safari"
+                ], answer: 1 },
+            { q: "What is the graphical bar at the bottom or side of a Mac screen that holds app icons called?", options: [
+                    "Taskbar", "Dock", "Menu Bar", "Control Center"
+                ], answer: 1 },
+            { q: "Which of the following is an example of an open-source operating system frequently used in servers and devices?",
+                options: ["Windows 11", "macOS", "Linux", "iOS"], answer: 2 },
+            { q: "What tool in Windows lets you organize, view, and manage your files and folders?", options: ["Paint",
+                    "File Explorer", "Notepad", "Calculator"
+                ], answer: 1 },
+            { q: "Which key combination on a Windows keyboard opens the Task Manager directly?", options: [
+                    "Ctrl + Alt + Delete", "Ctrl + C", "Alt + F4", "Shift + Enter"
+                ], answer: 0 },
+            { q: "What does an operating system use to represent programs, folders, and files visually on screen?", options: [
+                    "Text prompts", "Icons", "Code scripts", "Web links"
+                ], answer: 1 },
+            { q: "Which shortcut minimizes all open windows to reveal the desktop quickly in Windows?", options: [
+                    "Windows Key + D", "Ctrl + Z", "Ctrl + P", "Alt + Tab"
+                ], answer: 0 },
+            { q: "Which file extension identifies an executable application file in Windows?", options: [".txt", ".exe",
+                    ".jpg", ".mp3"
+                ], answer: 1 },
+            { q: "What is the function of the window control buttons located at the top-right corner of a Windows application?",
+                options: ["To minimize, maximize/restore, and close the window", "To change text font sizes",
+                    "To save files to the cloud", "To change screen brightness"
+                ], answer: 0 },
+            { q: "What is the default web browser built into modern versions of Microsoft Windows?", options: [
+                    "Google Chrome", "Microsoft Edge", "Safari", "Firefox"
+                ], answer: 1 },
+            { q: "Which operating system is primarily designed for mobile smartphones and tablets made by Apple?", options: [
+                    "Android", "iOS", "Windows Phone", "macOS"
+                ], answer: 1 },
+            { q: "What is the main system file manager application in macOS called?", options: ["Explorer", "Finder",
+                    "Navigator", "Tracker"
+                ], answer: 1 },
+            { q: "How do you select multiple non-adjacent files or icons in a folder window?", options: [
+                    "Hold down the Ctrl key while clicking each item", "Hold down the Shift key and click once",
+                    "Press Alt + F4", "Double click every item rapidly"
+                ], answer: 0 },
+            { q: "What is the purpose of a computer password or PIN login screen?", options: [
+                    "To slow down the computer startup", "To protect user privacy and secure unauthorized access",
+                    "To connect to the internet faster", "To update the software automatically"
+                ], answer: 1 },
+            { q: "Which utility application built into Windows is used to perform arithmetic calculations?", options: [
+                    "Calculator", "Paint", "Notepad", "File Explorer"
+                ], answer: 0 },
+            { q: "What feature in Windows lets you snap multiple open application windows side-by-side on your screen?",
+                options: ["Snap Assist", "Task View", "Virtual Desktop", "Window Shake"], answer: 0 },
+            { q: "Which operating system icon represents the Apple Macintosh desktop platform?", options: ["Windows",
+                    "macOS", "Linux", "Android"
+                ], answer: 1 },
+            { q: "What temporary holding area stores text or images when you perform a Copy or Cut command?", options: [
+                    "Clipboard", "Recycle Bin", "Downloads", "Documents"
+                ], answer: 0 },
+            { q: "Which key allows you to rename a selected file or folder instantly in Windows File Explorer?", options: [
+                    "F2", "F5", "Ctrl + R", "Alt + Enter"
+                ], answer: 0 }
+        ];
+
+        // ----- Paper 3: Microsoft Word & Text Editors (Q51–Q75) -----
+        const paper3 = [
+            { q: "What is the primary purpose of Microsoft Word?", options: ["Creating and formatting text documents",
+                    "Editing digital photos and videos", "Creating financial spreadsheets and charts",
+                    "Browsing internet web pages"
+                ], answer: 0 },
+            { q: "What is the standard file extension created by Microsoft Word documents in modern versions?", options: [
+                    ".txt", ".docx", ".xlsx", ".pptx"
+                ], answer: 1 },
+            { q: "Which keyboard shortcut makes selected text bold in MS Word?", options: ["Ctrl + I", "Ctrl + U",
+                    "Ctrl + B", "Ctrl + S"
+                ], answer: 2 },
+            { q: "What keyboard shortcut is used to italicize selected text in MS Word or WordPad?", options: ["Ctrl + B",
+                    "Ctrl + I", "Ctrl + P", "Ctrl + F"
+                ], answer: 1 },
+            { q: "How do you apply an underline to text using keyboard shortcuts in Word?", options: ["Ctrl + U", "Ctrl + N",
+                    "Ctrl + L", "Ctrl + T"
+                ], answer: 0 },
+            { q: "What type of software program is Notepad?", options: ["Advanced video editor",
+                    "Simple plain text editor", "Presentation creator", "Spreadsheet database"
+                ], answer: 1 },
+            { q: "What file extension does Windows Notepad save its plain text files as by default?", options: [".docx",
+                    ".txt", ".pdf", ".rtf"
+                ], answer: 1 },
+            { q: "What is WordPad?", options: ["A complex 3D modeling program",
+                    "A basic word processor included with Windows that supports simple formatting", "An email client",
+                    "An internet browser"
+                ], answer: 1 },
+            { q: "Which keyboard shortcut is universally used to Save a document?", options: ["Ctrl + P", "Ctrl + S",
+                    "Ctrl + C", "Ctrl + V"
+                ], answer: 1 },
+            { q: "What shortcut combination is used to Copy highlighted text or items?", options: ["Ctrl + X", "Ctrl + V",
+                    "Ctrl + C", "Ctrl + A"
+                ], answer: 2 },
+            { q: "Which shortcut combination is used to Paste copied items into a document?", options: ["Ctrl + P",
+                    "Ctrl + V", "Ctrl + Z", "Ctrl + Y"
+                ], answer: 1 },
+            { q: "What shortcut command is used to Select All text in an active document window?", options: ["Ctrl + A",
+                    "Ctrl + S", "Ctrl + F", "Ctrl + D"
+                ], answer: 0 },
+            { q: "Which tool in a word processor lets you search for a specific word or phrase in a text document?", options: [
+                    "Spell Check", "Find (Ctrl + F)", "Format Painter", "Word Count"
+                ], answer: 1 },
+            { q: "What keyboard shortcut reverses or Undoes your last action in MS Word?", options: ["Ctrl + Y", "Ctrl + Z",
+                    "Ctrl + U", "Ctrl + R"
+                ], answer: 1 },
+            { q: "What alignment option places text evenly along both the left and right margins in a document?", options: [
+                    "Left align", "Center align", "Justify", "Right align"
+                ], answer: 2 },
+            { q: "Which feature in MS Word checks for spelling and grammatical errors automatically?", options: ["Thesaurus",
+                    "Spell Check", "Word Art", "Clip Art"
+                ], answer: 1 },
+            { q: "What is the keyboard shortcut to open the Print dialog window in most Windows applications?", options: [
+                    "Ctrl + P", "Ctrl + R", "Ctrl + T", "Ctrl + M"
+                ], answer: 0 },
+            { q: "What tool allows you to copy formatting from one piece of text and apply it to another?", options: [
+                    "Format Painter", "Text Box", "Shape Tool", "Highlighter"
+                ], answer: 0 },
+            { q: "Which spacing option determines the vertical distance between lines of text in a paragraph?", options: [
+                    "Line Spacing", "Margin Width", "Page Orientation", "Border Style"
+                ], answer: 0 },
+            { q: "What menu tab in Microsoft Word contains options to insert tables, pictures, and shapes?", options: [
+                    "Home", "Insert", "View", "File"
+                ], answer: 1 },
+            { q: "What keyboard shortcut cuts selected text so you can move it elsewhere?", options: ["Ctrl + X", "Ctrl + C",
+                    "Ctrl + V", "Ctrl + Z"
+                ], answer: 0 },
+            { q: "What dialog box opens when you want to save an existing document under a new name or location?", options: [
+                    "Save", "Save As", "Open", "New"
+                ], answer: 1 },
+            { q: "What measurement unit is commonly used to specify font size in word processors?", options: ["Points",
+                    "Pixels", "Inches", "Centimeters"
+                ], answer: 0 },
+            { q: "Which alignment button places text strictly in the middle of the page margins?", options: ["Left",
+                    "Right", "Center", "Justify"
+                ], answer: 2 },
+            { q: "What layout setting makes a document page wider than it is tall?", options: ["Portrait", "Landscape",
+                    "Square", "Booklet"
+                ], answer: 1 }
+        ];
+
+        // ----- Paper 4: MS Paint, Graphics & Internet Basics (Q76–Q100) -----
+        const paper4 = [
+            { q: "What is the primary purpose of MS Paint?", options: ["Creating spreadsheets",
+                    "Drawing and coloring digital pictures", "Writing formal letters", "Making video presentations"
+                ], answer: 1 },
+            { q: "Which tool in MS Paint is used to fill an enclosed shape or background area with color?", options: [
+                    "Pencil tool", "Eraser tool", "Fill with Color (Paint Bucket) tool", "Magnifier tool"
+                ], answer: 2 },
+            { q: "Which MS Paint tool is used to draw precise straight lines on the canvas?", options: ["Brush tool",
+                    "Line tool", "Curve tool", "Airbrush tool"
+                ], answer: 1 },
+            { q: "What tool allows you to select a specific color from an existing image in Paint to use as your current drawing color?",
+                options: ["Color Picker (Eyedropper)", "Selection tool", "Eraser", "Resize tool"], answer: 0 },
+            { q: "What is the internet?", options: ["A single computer in a school lab",
+                    "A global network connecting millions of computers worldwide", "A standalone computer game",
+                    "An offline text document"
+                ], answer: 1 },
+            { q: "What is a web browser used for?", options: ["Typing school essays",
+                    "Accessing and viewing websites on the internet", "Drawing pixel art", "Playing music files offline"
+                ], answer: 1 },
+            { q: "Which of the following is a popular web browser software?", options: ["Microsoft Word", "Google Chrome",
+                    "Windows 11", "Notepad"
+                ], answer: 1 },
+            { q: "What is a URL (Uniform Resource Locator) in web browsing?", options: ["A computer virus warning",
+                    "The web address used to locate a page on the internet", "A hardware cable connection",
+                    "An image file format"
+                ], answer: 1 },
+            { q: "Which image file format is commonly used for photographs and compresses image data with loss?", options: [
+                    ".txt", ".jpg / .jpeg", ".docx", ".exe"
+                ], answer: 1 },
+            { q: "What does the 'Magnifier' tool do in MS Paint or image viewers?", options: ["Erases background pixels",
+                    "Zooms in or out to view details closely", "Changes font styles", "Rotates the canvas upside down"
+                ], answer: 1 },
+            { q: "What is the function of the 'History' feature in a web browser?", options: ["To delete hard drive space",
+                    "To keep a record of websites you have visited previously", "To protect the computer from hackers",
+                    "To speed up internet downloads"
+                ], answer: 1 },
+            { q: "Which of the following actions is safe and responsible behavior when using the internet?", options: [
+                    "Sharing your home address and passwords with online strangers",
+                    "Clicking unknown links in suspicious emails",
+                    "Using strong passwords and asking an adult before downloading files",
+                    "Downloading software from unsafe popup ads"
+                ], answer: 2 },
+            { q: "What is a search engine (like Google or Bing) used for on the internet?", options: [
+                    "To find information, web pages, and images using keywords", "To print physical documents",
+                    "To fix broken hardware parts", "To type text documents"
+                ], answer: 0 },
+            { q: "What does 'Wi-Fi' allow digital devices to do?", options: [
+                    "Connect to local networks and the internet wirelessly using radio waves",
+                    "Charge laptop batteries faster", "Cool down the internal processor chips",
+                    "Convert text into sound output"
+                ], answer: 0 },
+            { q: "Which tool in MS Paint lets you cut out a rectangular section of a drawing?", options: ["Eraser",
+                    "Selection tool", "Pencil", "Magnifier"
+                ], answer: 1 },
+            { q: "What is the purpose of an email address?", options: [
+                    "To send and receive digital messages over the internet", "To design computer hardware chips",
+                    "To browse offline directories", "To play multiplayer games without internet"
+                ], answer: 0 },
+            { q: "What does a padlock icon in a web browser's address bar usually indicate?", options: [
+                    "The website is broken", "The connection to the website is secure and encrypted",
+                    "The computer has a virus", "The internet is disconnected"
+                ], answer: 1 },
+            { q: "Which image file format supports transparency and is very common for web graphics?", options: [".mp3",
+                    ".png", ".txt", ".exe"
+                ], answer: 1 },
+            { q: "What is a hyperlink on a webpage?", options: ["A physical wire connecting two monitors",
+                    "A clickable link that takes you to another webpage or file", "A type of computer virus",
+                    "A font formatting tool"
+                ], answer: 1 },
+            { q: "What is a computer virus?", options: ["A helpful software update",
+                    "A malicious program designed to harm or disrupt computer systems and steal data",
+                    "An online search engine", "A hardware component inside the CPU"
+                ], answer: 1 },
+            { q: "What tool in MS Paint allows you to erase small sections of your drawing pixel by pixel?", options: [
+                    "Eraser tool", "Pencil tool", "Brush tool", "Line tool"
+                ], answer: 0 },
+            { q: "What do you call a digital message sent from one computer user to another over the internet?", options: [
+                    "Email", "SMS", "Fax", "Letter"
+                ], answer: 0 },
+            { q: "Which browser button reloads or refreshes the current webpage?", options: ["Refresh / Reload button",
+                    "Back button", "Forward button", "Stop button"
+                ], answer: 0 },
+            { q: "What network cable is traditionally plugged into a computer to provide a wired internet connection?",
+                options: ["Ethernet cable / LAN cable", "USB cable", "HDMI cable", "Power cable"], answer: 0 },
+            { q: "What type of software blocks unauthorized access to a private network or computer?", options: ["Firewall",
+                    "Antivirus", "Browser", "File Explorer"
+                ], answer: 0 }
+        ];
+
+        // ----- Paper 5: Computer History, Digital Citizenship & Advanced IT Basics (Q101–Q125) -----
+        const paper5 = [
+            { q: "Who is widely known in history as the 'Father of Computers' for designing the mechanical Analytical Engine?",
+                options: ["Bill Gates", "Charles Babbage", "Steve Jobs", "Alan Turing"], answer: 1 },
+            { q: "What was the name of the massive early electronic computer built in the 1940s used for large-scale calculations?",
+                options: ["ENIAC", "MacBook Air", "iPad Pro", "iPhone 1"], answer: 0 },
+            { q: "Who is recognized as the world's first computer programmer for writing an algorithm for Babbage's analytical engine?",
+                options: ["Ada Lovelace", "Marie Curie", "Grace Hopper", "Katherine Johnson"], answer: 0 },
+            { q: "What is the primary role of a digital citizen?", options: [
+                    "To break into secure computer networks",
+                    "To use technology safely, responsibly, ethically, and respectfully",
+                    "To throw away old computer hardware", "To avoid using computers entirely"
+                ], answer: 1 },
+            { q: "Why is it important to create a 'strong password'?", options: ["It is easier to forget",
+                    "It protects your personal accounts and data from being hacked",
+                    "It makes your internet speed faster", "It changes the color of your desktop background"
+                ], answer: 1 },
+            { q: "What is cyberbullying?", options: ["Playing computer games online with friends",
+                    "Using digital devices or the internet to harass, threaten, or bully someone",
+                    "Searching for educational homework information", "Sending official school emails"
+                ], answer: 1 },
+            { q: "What should you do if you encounter a strange pop-up message saying your computer is infected while browsing?",
+                options: ["Click the link immediately to fix it", "Give them your credit card details",
+                    "Close the browser window safely and do not click suspicious links",
+                    "Turn off your monitor and throw away the computer"
+                ], answer: 2 },
+            { q: "What is copyright protection in digital media?", options: ["A rule that allows anyone to steal pictures online",
+                    "Legal protection that gives creators exclusive rights to their original work, photos, or software",
+                    "A tool to make computer screens brighter", "A hardware error code"
+                ], answer: 1 },
+            { q: "Which generation of computers introduced the use of microprocessors (CPU on a single chip)?", options: [
+                    "First Generation", "Second Generation", "Fourth Generation", "Vacuum tube era"
+                ], answer: 2 },
+            { q: "What does 'phishing' mean in internet safety?", options: ["Catching fish using a computer game",
+                    "Fraudulent attempts by cybercriminals to steal sensitive information by disguising as a trustworthy entity",
+                    "Cleaning dust out of computer keyboards", "Downloading free music files legally"
+                ], answer: 1 },
+            { q: "Why is regular data backup important?", options: ["It makes your computer heavier",
+                    "It prevents permanent loss of important files if your device breaks or gets stolen",
+                    "It increases screen resolution", "It deletes junk files automatically"
+                ], answer: 1 },
+            { q: "What was the main electronic component used in First Generation computers?", options: ["Microprocessors",
+                    "Vacuum Tubes", "Transistors", "Integrated Circuits"
+                ], answer: 1 },
+            { q: "What component replaced vacuum tubes in Second Generation computers, making them smaller and more reliable?",
+                options: ["Transistors", "Silicon chips", "Fiber optics", "Keyboards"], answer: 0 },
+            { q: "What is ergonomics when using a computer?", options: ["Playing video games competitively",
+                    "Designing and arranging your workspace for safe, comfortable, and healthy posture",
+                    "Coding complex software programs", "Speed typing on a mechanical keyboard"
+                ], answer: 1 },
+            { q: "What is cloud storage?", options: ["Storing files on physical floppy disks kept outside",
+                    "Saving and accessing data and programs over the internet on remote servers rather than your local computer",
+                    "Weather forecasting software on a PC", "A type of computer virus stored in rain clouds"
+                ], answer: 1 },
+            { q: "What is an IP address (Internet Protocol address)?", options: ["A password used for email login",
+                    "A unique numerical label assigned to every device connected to a computer network",
+                    "The weight of a computer monitor", "The serial number of a keyboard"
+                ], answer: 1 },
+            { q: "Which scientist is famous for cracking wartime codes and proposing the Turing Test for artificial intelligence?",
+                options: ["Alan Turing", "Charles Babbage", "Tim Berners-Lee", "Bill Gates"], answer: 0 },
+            { q: "Who invented the World Wide Web (WWW) in 1989?", options: ["Tim Berners-Lee", "Steve Wozniak",
+                    "Mark Zuckerberg", "Elon Musk"
+                ], answer: 0 },
+            { q: "What does 'open-source software' mean?", options: ["Software that costs a million dollars",
+                    "Software whose source code is made freely available to view, modify, and distribute",
+                    "Software that only works when a window is physically open", "Software that cannot be copied"
+                ], answer: 1 },
+            { q: "What is 'screen time balance'?", options: ["Balancing a laptop on your forehead",
+                    "Maintaining a healthy amount of time spent using digital devices alongside offline physical activities and rest",
+                    "Adjusting computer monitor contrast and brightness", "Weighing tablets on a scale"
+                ], answer: 1 },
+            { q: "What early mechanical calculating device used sliding beads on rods for counting?", options: ["Abacus",
+                    "Calculator", "Slide rule", "Adding machine"
+                ], answer: 0 },
+            { q: "What term describes junk emails sent in bulk to thousands of users simultaneously?", options: ["Spam",
+                    "Phishing", "Virus", "Malware"
+                ], answer: 0 },
+            { q: "What portable flat touchscreen computer combines features of a smartphone and laptop?", options: ["Tablet",
+                    "Notebook", "Ultrabook", "Chromebook"
+                ], answer: 0 },
+            { q: "What specialized software protects individual computers from network hackers and unauthorized intrusions?",
+                options: ["Firewall", "Antivirus", "Browser", "File Manager"], answer: 0 },
+            { q: "What technology lets electronic devices communicate over very short distances using radio waves (e.g., connecting wireless headphones)?",
+                options: ["Bluetooth", "Wi-Fi", "NFC", "Infrared"], answer: 0 }
+        ];
+
+        // Combine all papers
+        questions.push(...paper1, ...paper2, ...paper3, ...paper4, ...paper5);
+
+        // ============================================================
+        // APP STATE
+        // ============================================================
+        const PER_PAPER = 25;
+        const totalPapers = Math.ceil(questions.length / PER_PAPER);
+        let currentPaper = 0;
+        let submittedPapers = new Array(totalPapers).fill(false);
+        const userAnswers = new Array(questions.length).fill(null);
+        const userTextAnswers = new Array(questions.length).fill('');
+        const paperResults = new Array(totalPapers).fill(null);
+        let studentName = '';
+
+        // ============================================================
+        // DOM REFS
+        // ============================================================
+        const loginScreen = document.getElementById('loginScreen');
+        const appEl = document.getElementById('app');
+        const studentNameInput = document.getElementById('studentName');
+        const loginPasswordInput = document.getElementById('loginPassword');
+        const loginBtn = document.getElementById('loginBtn');
+        const loginError = document.getElementById('loginError');
+        const errorMsg = document.getElementById('errorMsg');
+        const togglePw = document.getElementById('togglePw');
+        const logoutBtn = document.getElementById('logoutBtn');
+        const studentNameDisplay = document.getElementById('studentNameDisplay');
+        const avatarLetter = document.getElementById('avatarLetter');
+        const papersContainer = document.getElementById('papersContainer');
+        const navTabs = document.getElementById('navTabs');
+        const paperCounter = document.getElementById('paperCounter');
+        const prevPaperBtn = document.getElementById('prevPaper');
+        const nextPaperBtn = document.getElementById('nextPaper');
+        const submitBtn = document.getElementById('submitBtn');
+        const resultBox = document.getElementById('resultBox');
+        const scoreHero = document.getElementById('scoreHero');
+        const resultStats = document.getElementById('resultStats');
+        const resultDetails = document.getElementById('resultDetails');
+        const progressFill = document.getElementById('progressFill');
+        const progressPct = document.getElementById('progressPct');
+        const paperLabel = document.getElementById('paperLabel');
+        const paperStatus = document.getElementById('paperStatus');
+
+        // ============================================================
+        // LOGIC
+        // ============================================================
+        function getInitials(name) {
+            if (!name) return 'S';
+            const parts = name.trim().split(/\s+/);
+            if (parts.length === 1) return parts[0].charAt(0).toUpperCase();
+            return (parts[0].charAt(0) + parts[parts.length - 1].charAt(0)).toUpperCase();
+        }
+
+        function handleLogin() {
+            const name = studentNameInput.value.trim();
+            const pw = loginPasswordInput.value.trim();
+
+            if (!name) {
+                showLoginError('Please enter your student name.');
+                return;
+            }
+            if (pw !== 'HJSFISO2026') {
+                showLoginError('Incorrect password. Please try again.');
+                return;
+            }
+
+            loginError.classList.remove('show');
+            studentName = name;
+            studentNameDisplay.textContent = name;
+            avatarLetter.textContent = getInitials(name);
+
+            loginScreen.classList.add('hidden');
+            appEl.classList.add('visible');
+
+            initExam();
+        }
+
+        function showLoginError(msg) {
+            errorMsg.textContent = msg;
+            loginError.classList.add('show');
+        }
+
+        togglePw.addEventListener('click', () => {
+            const type = loginPasswordInput.type === 'password' ? 'text' : 'password';
+            loginPasswordInput.type = type;
+            togglePw.textContent = type === 'password' ? '👁️' : '🙈';
+        });
+
+        loginPasswordInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLogin(); });
+        studentNameInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') handleLogin(); });
+        loginBtn.addEventListener('click', handleLogin);
+
+        logoutBtn.addEventListener('click', () => {
+            if (confirm('Are you sure you want to logout? Your progress will be saved for this session.')) {
+                location.reload();
+            }
+        });
+
+        // ============================================================
+        // RENDER FUNCTIONS
+        // ============================================================
+        function getPaperLabel(index) {
+            const names = ['Hardware & Basics', 'OS & Desktop', 'Word & Text Editors', 'Paint, Graphics & Internet',
+                'History, Citizenship & IT Basics'
+            ];
+            return names[index] || `Paper ${index + 1}`;
+        }
+
+        function renderPaper(paperIndex) {
+            const start = paperIndex * PER_PAPER;
+            const end = Math.min(start + PER_PAPER, questions.length);
+            const paperData = questions.slice(start, end);
+            const isSubmitted = submittedPapers[paperIndex];
+
+            let html = `<div class="paper ${paperIndex === 0 ? 'active' : ''}" id="paper-${paperIndex}">`;
+
+            paperData.forEach((q, idx) => {
+                const globalIdx = start + idx;
+                const selected = userAnswers[globalIdx];
+                const textAnswer = userTextAnswers[globalIdx] || '';
+                const isShortAnswer = q.shortAnswer === true;
+
+                html += `
+                            <div class="question-card" id="qcard-${globalIdx}">
+                                <div class="q-top">
+                                    <span class="q-num">Q${globalIdx + 1}</span>
+                                    <span class="q-category">${getPaperLabel(paperIndex)}</span>
+                                    <span class="q-type">${isShortAnswer ? '✏️ Short Answer' : '🔘 Multiple Choice'}</span>
+                                </div>
+                                <div class="q-text">${q.q}</div>
+                        `;
+
+                if (isShortAnswer) {
+                    // Short answer: text input
+                    let inputClass = '';
+                    let feedbackHtml = '';
+                    let disabledAttr = '';
+                    let inputVal = textAnswer;
+
+                    if (isSubmitted) {
+                        disabledAttr = 'disabled';
+                        const isCorrect = textAnswer.trim().toLowerCase() === q.answer.toLowerCase();
+                        if (isCorrect) {
+                            inputClass = 'correct-text';
+                            feedbackHtml =
+                                `<div class="q-feedback correct">✅ Correct! Answer: ${q.answer}</div>`;
+                        } else if (textAnswer.trim() === '') {
+                            inputClass = 'unanswered-text';
+                            feedbackHtml =
+                                `<div class="q-feedback unanswered-feedback">⚠️ Not answered. Correct answer: ${q.answer}</div>`;
+                        } else {
+                            inputClass = 'wrong-text';
+                            feedbackHtml =
+                                `<div class="q-feedback wrong">❌ Incorrect. Correct answer: ${q.answer}</div>`;
+                        }
+                    }
+
+                    html += `
+                                <div class="short-answer-input">
+                                    <input type="text" 
+                                           id="text-${globalIdx}" 
+                                           class="${inputClass}" 
+                                           placeholder="Type your answer here..." 
+                                           value="${inputVal}" 
+                                           ${disabledAttr}
+                                           data-qidx="${globalIdx}" />
+                                </div>
+                                ${feedbackHtml}
+                            `;
+                } else {
+                    // Multiple choice: radio buttons
+                    html += `<div class="options">`;
+                    q.options.forEach((opt, oi) => {
+                        let labelClass = '';
+                        let disabled = '';
+                        let checked = '';
+                        let unansweredClass = '';
+
+                        if (isSubmitted) {
+                            disabled = 'disabled';
+                            if (selected === null) {
+                                if (oi === q.answer) labelClass = 'show-correct';
+                                unansweredClass = 'unanswered';
+                            } else {
+                                if (oi === q.answer) labelClass = 'show-correct';
+                                if (selected === oi && selected !== q.answer) labelClass = 'wrong-answer';
+                                else if (selected === oi && selected === q.answer) labelClass = 'correct-answer';
+                            }
+                            if (selected === oi) checked = 'checked';
+                        } else {
+                            if (selected === oi) checked = 'checked';
+                        }
+
+                        const letter = String.fromCharCode(65 + oi);
+                        html += `
+                                    <label class="${labelClass} ${unansweredClass} ${isSubmitted ? 'disabled-label' : ''}">
+                                        <input type="radio" name="q${globalIdx}" value="${oi}" ${checked} ${disabled}>
+                                        <span class="option-letter">${letter}</span>
+                                        <span class="option-text">${opt}</span>
+                                    </label>
+                                `;
+                    });
+                    html += `</div>`;
+
+                    if (isSubmitted) {
+                        if (selected === null) {
+                            const correctText = q.options[q.answer];
+                            html += `
+                                        <div class="q-feedback unanswered-feedback">
+                                            ⚠️ Not answered. Correct answer: ${correctText}
+                                        </div>
+                                    `;
+                        } else {
+                            const isRight = selected === q.answer;
+                            const correctText = q.options[q.answer];
+                            html += `
+                                        <div class="q-feedback ${isRight ? 'correct' : 'wrong'}">
+                                            ${isRight ? '✅ Correct!' : '❌ Incorrect. Correct answer: ' + correctText}
+                                        </div>
+                                    `;
+                        }
+                    }
+                }
+
+                html += `</div>`;
+            });
+
+            html += `</div>`;
+            return html;
+        }
+
+        function renderAllPapers() {
+            let html = '';
+            for (let i = 0; i < totalPapers; i++) {
+                html += renderPaper(i);
+            }
+            papersContainer.innerHTML = html;
+            showPaper(currentPaper);
+            renderNavbar();
+
+            // Wire up text inputs for short answer questions
+            document.querySelectorAll('.short-answer-input input[type="text"]').forEach(inp => {
+                const qidx = parseInt(inp.dataset.qidx);
+                inp.addEventListener('input', function() {
+                    if (!submittedPapers[Math.floor(qidx / PER_PAPER)]) {
+                        userTextAnswers[qidx] = this.value;
+                    }
+                });
+            });
+        }
+
+        function showPaper(index) {
+            document.querySelectorAll('.paper').forEach((el, i) => {
+                el.classList.toggle('active', i === index);
+            });
+
+            document.querySelectorAll('.paper-tab').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+                if (submittedPapers[i]) {
+                    btn.classList.add('submitted');
+                } else {
+                    btn.classList.remove('submitted');
+                }
+                const scoreBadge = btn.querySelector('.tab-score');
+                if (scoreBadge && paperResults[i]) {
+                    const p = paperResults[i];
+                    const answered = p.details.filter(d => d.userAns !== null || d.textAns !== '').length;
+                    scoreBadge.textContent = `${p.correct}/${answered}`;
+                } else if (scoreBadge) {
+                    scoreBadge.textContent = '';
+                }
+            });
+
+            paperCounter.textContent = `${index + 1} / ${totalPapers}`;
+            prevPaperBtn.disabled = index === 0;
+            nextPaperBtn.disabled = index === totalPapers - 1;
+
+            if (submittedPapers[index]) {
+                submitBtn.textContent = '✅ Paper Submitted';
+                submitBtn.classList.add('submitted');
+                submitBtn.disabled = true;
+            } else {
+                submitBtn.textContent = '📤 Submit Current Paper';
+                submitBtn.classList.remove('submitted');
+                submitBtn.disabled = false;
+            }
+
+            const start = index * PER_PAPER + 1;
+            const end = Math.min((index + 1) * PER_PAPER, questions.length);
+            paperLabel.innerHTML = `📄 ${getPaperLabel(index)} <span class="badge">Q${start}–${end}</span>`;
+
+            const done = submittedPapers.filter(s => s).length;
+            let scoreText = '';
+            if (submittedPapers[index] && paperResults[index]) {
+                const p = paperResults[index];
+                const answered = p.details.filter(d => d.userAns !== null || d.textAns !== '').length;
+                scoreText = `<span class="paper-score-badge">${p.correct}/${answered} correct</span>`;
+            }
+            paperStatus.innerHTML = `📊 <span class="done">${done}</span> / ${totalPapers} papers completed ${scoreText}`;
+
+            updateProgress();
+        }
+
+        function renderNavbar() {
+            let html = '';
+            for (let i = 0; i < totalPapers; i++) {
+                const cls = i === 0 ? 'paper-tab active' : 'paper-tab';
+                const label = i + 1;
+                const badge = `${i * PER_PAPER + 1}–${Math.min((i + 1) * PER_PAPER, questions.length)}`;
+                let scoreBadge = '';
+                if (submittedPapers[i] && paperResults[i]) {
+                    const p = paperResults[i];
+                    const answered = p.details.filter(d => d.userAns !== null || d.textAns !== '').length;
+                    scoreBadge = `<span class="tab-score">${p.correct}/${answered}</span>`;
+                }
+                const shortName = getPaperLabel(i).replace(' & ', ' &amp; ');
+                html += `
+                            <button class="${cls}" data-paper="${i}" id="tab-${i}">
+                                ${shortName}
+                                <span class="tab-badge">${badge}</span>
+                                ${scoreBadge}
+                            </button>
+                        `;
+            }
+            navTabs.innerHTML = html;
+
+            document.querySelectorAll('.paper-tab').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const paper = parseInt(this.dataset.paper);
+                    if (paper >= 0 && paper < totalPapers) {
+                        currentPaper = paper;
+                        showPaper(paper);
+                    }
+                });
+            });
+
+            document.querySelectorAll('.paper-tab').forEach((btn, i) => {
+                btn.classList.toggle('active', i === currentPaper);
+                if (submittedPapers[i]) {
+                    btn.classList.add('submitted');
+                } else {
+                    btn.classList.remove('submitted');
+                }
+            });
+        }
+
+        function updateProgress() {
+            const submitted = submittedPapers.filter(s => s).length;
+            const pct = Math.round((submitted / totalPapers) * 100);
+            progressFill.style.width = pct + '%';
+            progressPct.textContent = pct + '%';
+        }
+
+        // ============================================================
+        // NAVBAR NAVIGATION
+        // ============================================================
+        prevPaperBtn.addEventListener('click', () => {
+            if (currentPaper > 0) {
+                currentPaper--;
+                showPaper(currentPaper);
+            }
+        });
+
+        nextPaperBtn.addEventListener('click', () => {
+            if (currentPaper < totalPapers - 1) {
+                currentPaper++;
+                showPaper(currentPaper);
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.target.tagName === 'INPUT') return;
+            if (e.key === 'ArrowRight' && currentPaper < totalPapers - 1) {
+                currentPaper++;
+                showPaper(currentPaper);
+            } else if (e.key === 'ArrowLeft' && currentPaper > 0) {
+                currentPaper--;
+                showPaper(currentPaper);
+            }
+        });
+
+        // ============================================================
+        // SUBMIT HANDLER — allows unanswered questions
+        // ============================================================
+        function handleSubmit() {
+            if (submittedPapers[currentPaper]) {
+                alert('This paper has already been submitted.');
+                return;
+            }
+
+            const start = currentPaper * PER_PAPER;
+            const end = Math.min(start + PER_PAPER, questions.length);
+
+            // Collect answers
+            for (let i = start; i < end; i++) {
+                const q = questions[i];
+                if (q.shortAnswer) {
+                    // Short answer: get from text input
+                    const inp = document.getElementById(`text-${i}`);
+                    if (inp) {
+                        userTextAnswers[i] = inp.value;
+                        userAnswers[i] = inp.value.trim().toLowerCase() === q.answer.toLowerCase() ? 0 : null;
+                    } else {
+                        userTextAnswers[i] = '';
+                        userAnswers[i] = null;
+                    }
+                } else {
+                    // Multiple choice: get from radio
+                    const radios = document.querySelectorAll(`input[name="q${i}"]`);
+                    let selected = null;
+                    radios.forEach(r => { if (r.checked) selected = parseInt(r.value); });
+                    userAnswers[i] = selected;
+                }
+            }
+
+            submittedPapers[currentPaper] = true;
+
+            // Disable all inputs in this paper
+            document.querySelectorAll(`#paper-${currentPaper} input`).forEach(r => r.disabled = true);
+
+            let correct = 0;
+            let answered = 0;
+            let details = [];
+            for (let i = start; i < end; i++) {
+                const q = questions[i];
+                let isCorrect = false;
+                let userAns = userAnswers[i];
+                let textAns = userTextAnswers[i] || '';
+
+                if (q.shortAnswer) {
+                    const trimmed = textAns.trim();
+                    if (trimmed !== '') {
+                        answered++;
+                        isCorrect = trimmed.toLowerCase() === q.answer.toLowerCase();
+                        if (isCorrect) correct++;
+                    }
+                    details.push({
+                        num: i + 1,
+                        correct: isCorrect,
+                        userAns: null,
+                        textAns: trimmed,
+                        correctAns: q.answer,
+                        options: q.options,
+                        shortAnswer: true
+                    });
+                } else {
+                    const isCorrect = (userAns !== null && userAns === q.answer);
+                    if (userAns !== null) answered++;
+                    if (isCorrect) correct++;
+                    details.push({
+                        num: i + 1,
+                        correct: isCorrect,
+                        userAns: userAns,
+                        textAns: '',
+                        correctAns: q.answer,
+                        options: q.options,
+                        shortAnswer: false
+                    });
+                }
+            }
+
+            paperResults[currentPaper] = { correct, total: end - start, answered, details };
+
+            const paperContainer = document.getElementById(`paper-${currentPaper}`);
+            const newHtml = renderPaper(currentPaper);
+            paperContainer.outerHTML = newHtml;
+
+            renderNavbar();
+            updateProgress();
+            showOverallResult();
+
+            submitBtn.textContent = '✅ Paper Submitted';
+            submitBtn.classList.add('submitted');
+            submitBtn.disabled = true;
+
+            const done = submittedPapers.filter(s => s).length;
+            const p = paperResults[currentPaper];
+            paperStatus.innerHTML =
+                `📊 <span class="done">${done}</span> / ${totalPapers} papers completed <span class="paper-score-badge">${p.correct}/${p.answered} correct</span>`;
+
+            resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        // ============================================================
+        // OVERALL RESULTS — with cumulative review
+        // ============================================================
+        function showOverallResult() {
+            let totalCorrect = 0;
+            let totalAnswered = 0;
+            let allDetails = [];
+
+            for (let p = 0; p < totalPapers; p++) {
+                if (paperResults[p]) {
+                    totalCorrect += paperResults[p].correct;
+                    totalAnswered += paperResults[p].answered;
+                    allDetails = allDetails.concat(paperResults[p].details);
+                }
+            }
+
+            const totalQuestions = questions.length;
+            const score = Math.round((totalCorrect / totalQuestions) * 100);
+            const passed = score >= 70;
+            const submittedCount = submittedPapers.filter(s => s).length;
+            const isAllDone = submittedCount === totalPapers;
+
+            scoreHero.innerHTML = `
+                        <div class="big-score">${totalCorrect} <span>/ ${totalQuestions}</span></div>
+                        <div class="score-label">${score}% · ${passed ? '🎉 Passed' : '📚 Keep Learning'}</div>
+                        <div class="status-badge ${passed ? 'pass' : 'fail'}">${passed ? '✅ PASS' : '❌ NEEDS REVIEW'}</div>
+                        <div style="font-size:13px;color:var(--gray-500);margin-top:6px;">Answered: ${totalAnswered} / ${totalQuestions}</div>
+                    `;
+
+            const wrong = totalQuestions - totalCorrect;
+            const unanswered = totalQuestions - totalAnswered;
+            resultStats.innerHTML = `
+                        <div class="stat-item"><div class="stat-num green">${totalCorrect}</div><div class="stat-label">✅ Correct</div></div>
+                        <div class="stat-item"><div class="stat-num red">${wrong}</div><div class="stat-label">❌ Incorrect</div></div>
+                        <div class="stat-item"><div class="stat-num gold">${unanswered}</div><div class="stat-label">⏳ Unanswered</div></div>
+                        <div class="stat-item"><div class="stat-num">${submittedCount}</div><div class="stat-label">📄 Papers Done</div></div>
+                    `;
+
+            let detailHtml = '';
+            if (isAllDone) {
+                const wrongDetails = allDetails.filter(d => !d.correct);
+                const unansweredDetails = allDetails.filter(d => {
+                    if (d.shortAnswer) return d.textAns === '';
+                    return d.userAns === null;
+                });
+
+                if (wrongDetails.length > 0 || unansweredDetails.length > 0) {
+                    let items = [];
+                    if (wrongDetails.length > 0) {
+                        items.push(`
+                                    <div style="margin-bottom: 12px;">
+                                        <h5 style="color: var(--danger); font-size: 14px; margin-bottom: 6px;">❌ Wrong Answers (${wrongDetails.length})</h5>
+                                        ${wrongDetails.map(d => {
+                                            let userText = d.shortAnswer ? (d.textAns || 'Not answered') : (d.options[d.userAns] || 'Not answered');
+                                            let correctText = d.shortAnswer ? d.correctAns : d.options[d.correctAns];
+                                            return `
+                                                <div class="review-item">
+                                                    <span class="q-num">Q${d.num}</span>
+                                                    <span class="wrong-ans">❌ ${userText}</span>
+                                                    <span class="correct-ans">✅ ${correctText}</span>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                `);
+                    }
+                    if (unansweredDetails.length > 0) {
+                        items.push(`
+                                    <div>
+                                        <h5 style="color: #856404; font-size: 14px; margin-bottom: 6px;">⏳ Unanswered Questions (${unansweredDetails.length})</h5>
+                                        ${unansweredDetails.map(d => {
+                                            let correctText = d.shortAnswer ? d.correctAns : d.options[d.correctAns];
+                                            return `
+                                                <div class="review-item">
+                                                    <span class="q-num">Q${d.num}</span>
+                                                    <span class="unanswered-ans">⏳ Not answered</span>
+                                                    <span class="correct-ans">✅ ${correctText}</span>
+                                                </div>
+                                            `;
+                                        }).join('')}
+                                    </div>
+                                `);
+                    }
+                    detailHtml = `
+                                <div style="background: #fff8f0; border-radius: var(--radius-sm); padding: 16px; border-left: 4px solid var(--gold-primary); margin-bottom: 4px;">
+                                    ${items.join('')}
+                                </div>
+                            `;
+                } else {
+                    detailHtml = `
+                                <div style="background: #d4edda; border-radius: var(--radius-sm); padding: 20px; text-align: center; font-weight: 700; color: var(--success); border-left: 4px solid var(--success);">
+                                    🎉 Congratulations! All questions answered correctly!
+                                </div>
+                            `;
+                }
+            } else {
+                detailHtml = `
+                            <div style="background: var(--gold-subtle); border-radius: var(--radius-sm); padding: 16px; text-align: center; color: var(--gray-600); border: 1px dashed var(--gold-border);">
+                                📌 After completing all 5 papers, you will see a detailed review of wrong and unanswered questions here.
+                            </div>
+                        `;
+            }
+            resultDetails.innerHTML = detailHtml;
+
+            resultBox.classList.add('show');
+        }
+
+        // ============================================================
+        // INIT EXAM
+        // ============================================================
+        function initExam() {
+            renderAllPapers();
+            updateProgress();
+
+            submitBtn.addEventListener('click', handleSubmit);
+
+            console.log('✅ FISO Exam Loaded — Student:', studentName);
+            console.log(`📄 ${totalPapers} papers · ${questions.length} total questions · ${PER_PAPER} per paper`);
+            console.log('📝 You can submit even with unanswered questions.');
+            console.log('📊 Per-paper scores shown on tabs and status bar.');
+        }
+
+        // ============================================================
+        // BOOT
+        // ============================================================
+        studentNameInput.focus();
+        console.log('🏫 House of J&S FISO Exam — Grades 3-4 Digital Technology (Category 3)');
+        console.log('🔑 Password: HJSFISO2026');
+        console.log(`📝 ${questions.length} questions · ${totalPapers} papers · ${PER_PAPER} per paper`);
+    </script>
+</body>
+</html>
